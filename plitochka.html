@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>КАФЕЛЬ PRO — Профессиональная укладка плитки</title>
+  <style>
+    /* ─────────────────────────────────────────
+       TOKENS
+    ───────────────────────────────────────── */
+    :root {
+      --slate:    #1A1D23;   /* hero фон */
+      --slate2:   #23272F;   /* карточки на тёмном */
+      --navy:     #2D3142;   /* акцентный тёмный */
+      --warm:     #F7F4EF;   /* основной фон */
+      --warm2:    #EDE9E2;   /* секции */
+      --amber:    #E8A020;   /* CTA */
+      --amber2:   #C8861A;   /* amber hover */
+      --text:     #1A1D23;   /* основной текст */
+      --muted:    #6B7280;   /* вторичный текст */
+      --border:   #E2DDD6;   /* разделители */
+      --white:    #FFFFFF;
+      --success:  #22C55E;
+
+      --r:  8px;
+      --r2: 16px;
+      --r3: 24px;
+
+      --ease: cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ─────────────────────────────────────────
+       RESET
+    ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: var(--warm);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: none; }
+
+    /* ─────────────────────────────────────────
+       TYPOGRAPHY
+    ───────────────────────────────────────── */
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 9vw, 6rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -.03em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 4.5vw, 3rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+    }
+
+    h3 { font-size: 1.1rem; font-weight: 700; }
+
+    p.lead {
+      font-size: clamp(.95rem, 2vw, 1.1rem);
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* ─────────────────────────────────────────
+       BUTTONS
+    ───────────────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: var(--r);
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .2s var(--ease);
+    }
+    .btn:hover  { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-amber {
+      background: var(--amber);
+      color: var(--slate);
+      box-shadow: 0 4px 18px rgba(232,160,32,.35);
+    }
+    .btn-amber:hover {
+      background: var(--amber2);
+      box-shadow: 0 8px 28px rgba(232,160,32,.5);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1.5px solid rgba(255,255,255,.3);
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.75); background: rgba(255,255,255,.07); }
+
+    .btn-dark {
+      background: var(--slate);
+      color: var(--white);
+      box-shadow: 0 4px 18px rgba(0,0,0,.25);
+    }
+    .btn-dark:hover { background: var(--navy); box-shadow: 0 8px 28px rgba(0,0,0,.35); }
+
+    .btn-lg { padding: 17px 36px; font-size: 1rem; }
+    .btn-full { width: 100%; justify-content: center; }
+
+    /* ─────────────────────────────────────────
+       NAV
+    ───────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background .3s var(--ease), box-shadow .3s var(--ease);
+    }
+    .nav.stuck {
+      background: rgba(26,29,35,.95);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    .nav-logo {
+      font-size: 1rem;
+      font-weight: 900;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .nav-logo b { color: var(--amber); }
+
+    .nav-menu {
+      display: none;
+      list-style: none;
+      gap: 24px;
+    }
+    .nav-menu a {
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: rgba(255,255,255,.6);
+      transition: color .2s;
+    }
+    .nav-menu a:hover { color: var(--amber); }
+
+    .nav-cta { display: none; }
+
+    @media (min-width: 768px) {
+      .nav { padding: 18px 40px; }
+      .nav-menu { display: flex; }
+      .nav-cta { display: inline-flex; }
+    }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      background: var(--slate);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 100px 20px 52px;
+      overflow: hidden;
+    }
+
+    .tile-grid {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      grid-template-rows: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 3px;
+      padding: 3px;
+      opacity: 1;
+      pointer-events: none;
+    }
+
+    .tile-cell {
+      background: rgba(255,255,255,.025);
+      border-radius: 2px;
+      transition: background .6s var(--ease), opacity .6s var(--ease);
+    }
+
+    .tile-cell.lit   { background: rgba(232,160,32,.18); }
+    .tile-cell.lit2  { background: rgba(232,160,32,.08); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(26,29,35,.85) 0%, rgba(26,29,35,.6) 50%, rgba(26,29,35,.5) 100%);
+      pointer-events: none;
+    }
+
+    /* Two-column layout */
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+      width: 100%;
+    }
+    @media (min-width: 900px) {
+      .hero-inner { grid-template-columns: 1fr 1fr; gap: 56px; }
+    }
+
+    .hero-content { width: 100%; }
+
+    .hero-right { width: 100%; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(232,160,32,.15);
+      border: 1px solid rgba(232,160,32,.3);
+      border-radius: 4px;
+      margin-bottom: 22px;
+    }
+    .hero-badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+    .hero h1 { color: var(--white); margin-bottom: 20px; }
+    .hero h1 span { color: var(--amber); }
+
+    .hero-sub {
+      font-size: clamp(.95rem, 2.2vw, 1.1rem);
+      color: rgba(255,255,255,.55);
+      max-width: 460px;
+      margin-bottom: 32px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 48px;
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 28px;
+    }
+    .metric {
+      flex: 1 1 100px;
+      padding: 0 20px 0 0;
+    }
+    .metric:first-child { padding-left: 0; }
+    .metric-val {
+      display: block;
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--white);
+      letter-spacing: -.03em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .metric-val b { color: var(--amber); }
+    .metric-lbl {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+    }
+
+    /* Right column - feature list */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      width: 100%;
+    }
+
+    .hero-feat, .hero-promo {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .hero-feat-label {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.3);
+      margin-bottom: 4px;
+    }
+
+    .hero-feat {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--r);
+      padding: 16px 18px;
+      transition: background .2s var(--ease), border-color .2s var(--ease);
+      cursor: default;
+    }
+    .hero-feat:hover {
+      background: rgba(255,255,255,.08);
+      border-color: rgba(232,160,32,.25);
+    }
+
+    .hero-feat-ico {
+      flex-shrink: 0;
+      width: 40px; height: 40px;
+      border-radius: 8px;
+      background: rgba(232,160,32,.12);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--amber);
+    }
+    .hero-feat-ico svg { width: 20px; height: 20px; }
+
+    .hero-feat-body { flex: 1; }
+    .hero-feat-title {
+      font-size: .92rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 2px;
+    }
+    .hero-feat-desc {
+      font-size: .78rem;
+      color: rgba(255,255,255,.4);
+      line-height: 1.5;
+    }
+
+    .hero-feat-badge {
+      flex-shrink: 0;
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--amber);
+      color: var(--slate);
+    }
+
+    .hero-promo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(232,160,32,.12);
+      border: 1px solid rgba(232,160,32,.25);
+      border-radius: var(--r);
+      padding: 14px 18px;
+      margin-top: 4px;
+      cursor: pointer;
+      transition: background .2s var(--ease);
+      text-decoration: none;
+    }
+    .hero-promo:hover { background: rgba(232,160,32,.18); }
+    .hero-promo-text { font-size: .85rem; color: rgba(255,255,255,.75); line-height: 1.5; }
+    .hero-promo-text b { color: var(--amber); }
+    .hero-promo-arrow { color: var(--amber); font-size: 1.1rem; flex-shrink: 0; font-weight: 700; }
+
+    @media (min-width: 768px) {
+      .hero { padding: 100px 40px 64px; }
+    }
+    @media (min-width: 1100px) {
+      .hero { padding: 120px 80px 80px; }
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION SHELL
+    ───────────────────────────────────────── */
+    .sec {
+      padding: 80px 20px;
+    }
+    .sec-hd { margin-bottom: 48px; }
+    .sec-hd .label { margin-bottom: 10px; display: block; }
+    .sec-hd h2 { margin-bottom: 12px; }
+
+    @media (min-width: 768px) { .sec { padding: 100px 40px; } }
+    @media (min-width: 1100px) { .sec { padding: 120px 80px; } }
+
+    /* ─────────────────────────────────────────
+       BLOCK 2 — ВИДЫ РАБОТ
+    ───────────────────────────────────────── */
+    .works-sec { background: var(--warm); }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    @media (min-width: 560px)  { .works-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (min-width: 1000px) { .works-grid { grid-template-columns: repeat(3,1fr); } }
+
+    .work-card {
+      position: relative;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r2);
+      padding: 28px 24px 32px;
+      overflow: hidden;
+      transition: border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+    }
+    .work-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 3px; height: 0;
+      background: var(--amber);
+      border-radius: 0 0 2px 2px;
+      transition: height .35s var(--ease);
+    }
+    .work-card:hover { border-color: var(--amber); transform: translateY(-4px); box-shadow: 0 16px 48px rgba(0,0,0,.08); }
+    .work-card:hover::before { height: 100%; }
+
+    .work-card.wide { grid-column: span 1; }
+    @media (min-width: 1000px) { .work-card.wide { grid-column: span 2; } }
+
+    .work-icon {
+      width: 64px; height: 64px;
+      border-radius: var(--r);
+      background: var(--warm2);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 20px;
+      transition: background .25s var(--ease);
+      color: var(--text);
+    }
+    .work-icon svg {
+      width: 32px;
+      height: 32px;
+      transition: color .25s var(--ease), transform .25s var(--ease);
+    }
+    .work-card:hover .work-icon { background: rgba(232,160,32,.15); color: var(--amber2); }
+
+    /* Премиум duotone-эффекты и анимации иконок */
+    .work-card:hover .work-icon svg {
+      transform: scale(1.08);
+    }
+    .work-card .work-icon svg .df {
+      transition: opacity .25s var(--ease), fill .25s var(--ease);
+    }
+    .work-card:hover .work-icon svg .df {
+      opacity: 1;
+    }
+
+    .work-card h3 { margin-bottom: 8px; }
+    .work-card p  { font-size: .88rem; color: var(--muted); line-height: 1.7; margin-bottom: 18px; }
+
+    .work-tags {
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .work-tag {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      padding: 4px 10px;
+      background: var(--warm2);
+      border-radius: 4px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ─────────────────────────────────────────
+       BLOCK 3 — ПРАЙС
+    ───────────────────────────────────────── */
+    .price-sec { background: var(--slate); }
+    .price-sec .sec-hd .label { color: var(--amber); }
+    .price-sec .sec-hd h2    { color: var(--white); }
+    .price-sec .sec-hd p     { color: rgba(255,255,255,.45); }
+
+    .price-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2px;
+      background: rgba(255,255,255,.06);
+      border-radius: var(--r2);
+      overflow: hidden;
+    }
+    @media (min-width: 700px)  { .price-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (min-width: 1000px) { .price-grid { grid-template-columns: repeat(4,1fr); } }
+
+    .price-tile {
+      background: var(--slate2);
+      padding: 32px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: background .25s var(--ease);
+      position: relative;
+      overflow: hidden;
+    }
+    .price-tile::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(232,160,32,.08) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .25s var(--ease);
+    }
+    .price-tile:hover { background: #292D37; }
+    .price-tile:hover::after { opacity: 1; }
+    .price-tile.highlight { background: var(--amber); }
+    .price-tile.highlight:hover { background: #D4921C; }
+    .price-tile.highlight::after { display: none; }
+
+    .price-tile-type {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.4);
+    }
+    .price-tile.highlight .price-tile-type { color: rgba(26,29,35,.6); }
+
+    .price-tile-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--white);
+      line-height: 1.25;
+    }
+    .price-tile.highlight .price-tile-name { color: var(--slate); }
+
+    .price-tile-num {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      color: var(--amber);
+      line-height: 1;
+    }
+    .price-tile.highlight .price-tile-num { color: var(--slate); }
+
+    .price-tile-unit {
+      font-size: .8rem;
+      color: rgba(255,255,255,.35);
+      margin-top: -6px;
+    }
+    .price-tile.highlight .price-tile-unit { color: rgba(26,29,35,.5); }
+
+    .price-tile-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .price-tile-features li {
+      font-size: .82rem;
+      color: rgba(255,255,255,.5);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .price-tile.highlight .price-tile-features li { color: rgba(26,29,35,.65); }
+    .price-tile-features li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+    .price-tile.highlight .price-tile-features li::before { background: var(--slate); }
+
+    .price-note {
+      margin-top: 28px;
+      padding: 20px 24px;
+      background: rgba(255,255,255,.04);
+      border-radius: var(--r);
+      border: 1px solid rgba(255,255,255,.08);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .price-note p {
+      font-size: .88rem;
+      color: rgba(255,255,255,.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .price-note p b { color: rgba(255,255,255,.75); font-weight: 600; }
+    .price-note svg { color: var(--amber); flex-shrink: 0; }
+
+    /* ─────────────────────────────────────────
+       BLOCK 4 — ГАРАНТИЯ / ДОВЕРИЕ
+    ───────────────────────────────────────── */
+    .trust-sec { background: var(--warm2); }
+
+    .trust-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .trust-layout { grid-template-columns: 1fr 1fr; gap: 64px; }
+    }
+
+    .trust-visual {
+      position: relative;
+      border-radius: var(--r3);
+      overflow: hidden;
+      background: var(--amber);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      padding: 48px 40px;
+      min-height: 380px;
+    }
+
+    /* decorative circles */
+    .trust-visual::before {
+      content: '';
+      position: absolute;
+      width: 340px; height: 340px;
+      border-radius: 50%;
+      border: 60px solid rgba(0,0,0,.08);
+      top: -80px; right: -80px;
+      pointer-events: none;
+    }
+    .trust-visual::after {
+      content: '';
+      position: absolute;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      border: 40px solid rgba(0,0,0,.06);
+      bottom: -60px; left: -40px;
+      pointer-events: none;
+    }
+
+    .guarantee-card {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      width: 100%;
+      height: 100%;
+      justify-content: space-between;
+    }
+
+    .guarantee-shield {
+      width: 72px; height: 72px;
+      background: rgba(0,0,0,.15);
+      border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 24px;
+      flex-shrink: 0;
+    }
+    .guarantee-shield svg { width: 40px; height: 40px; color: var(--slate); }
+
+    .guarantee-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 900;
+      color: var(--slate);
+      letter-spacing: -.02em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+    .guarantee-sub {
+      font-size: .95rem;
+      color: rgba(26,29,35,.6);
+      line-height: 1.65;
+      max-width: 320px;
+      margin-bottom: 32px;
+    }
+
+    .guarantee-years {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+    .guarantee-years-num {
+      font-size: 5rem;
+      font-weight: 900;
+      color: var(--slate);
+      letter-spacing: -.05em;
+      line-height: 1;
+    }
+    .guarantee-years-label {
+      font-size: 1rem;
+      font-weight: 800;
+      color: rgba(26,29,35,.55);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+
+    /* remove old tiles/seal */
+    .guarantee-tiles { display: none; }
+    .guarantee-seal  { display: none; }
+    .guarantee-seal-num { display: none; }
+    .guarantee-seal-unit { display: none; }
+    .gtile { display: none; }
+
+    .trust-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .trust-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      cursor: default;
+    }
+    .trust-ico {
+      flex-shrink: 0;
+      width: 54px; height: 54px;
+      border-radius: var(--r);
+      background: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,.07);
+      color: var(--amber);
+    }
+    .trust-ico svg {
+      width: 26px; height: 26px;
+      transition: transform .25s var(--ease);
+    }
+    .trust-item:hover .trust-ico svg {
+      transform: rotate(5deg) scale(1.05);
+    }
+    .trust-item-body h3 { font-size: 1rem; margin-bottom: 4px; }
+    .trust-item-body p  { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+
+    /* ─────────────────────────────────────────
+       BLOCK 5 — ФОРМА ЗАЯВКИ
+    ───────────────────────────────────────── */
+    .form-sec { background: var(--warm); }
+
+    .form-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    @media (min-width: 900px) {
+      .form-layout { grid-template-columns: 1fr 1fr; }
+    }
+
+    .form-left .label { display: block; margin-bottom: 10px; }
+    .form-left h2 { margin-bottom: 14px; }
+    .form-left > p { max-width: 420px; margin-bottom: 36px; }
+
+    .calc-preview {
+      background: var(--slate);
+      border-radius: var(--r2);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .calc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .85rem;
+      color: rgba(255,255,255,.45);
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .calc-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .calc-row b { color: var(--white); font-weight: 600; }
+    .calc-row-total { color: rgba(255,255,255,.7); }
+    .calc-row-total b { color: var(--amber); font-size: 1.1rem; }
+
+    .req-form {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--r2);
+      padding: 32px 24px;
+    }
+    @media (min-width: 480px) { .req-form { padding: 36px 32px; } }
+
+    .req-form-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 24px;
+    }
+
+    .fgroup { margin-bottom: 14px; }
+    .fgroup label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .fgroup input,
+    .fgroup select,
+    .fgroup textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--r);
+      font-size: .92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--warm);
+      outline: none;
+      transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .fgroup select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+    .fgroup select option { background: var(--white); }
+    .fgroup textarea { resize: vertical; min-height: 90px; }
+    .fgroup input:focus,
+    .fgroup select:focus,
+    .fgroup textarea:focus {
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(232,160,32,.12);
+    }
+    .fgroup input::placeholder,
+    .fgroup textarea::placeholder { color: #B5B0A8; }
+
+    .frow {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .fsubmit { margin-top: 20px; }
+
+    .form-promo {
+      margin-top: 14px;
+      text-align: center;
+      font-size: .78rem;
+      color: var(--muted);
+    }
+    .form-promo b { color: var(--amber); }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    .footer {
+      background: #12141A;
+      padding: 28px 20px;
+    }
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+      text-align: center;
+    }
+    @media (min-width: 768px) {
+      .footer { padding: 28px 40px; }
+      .footer-inner { flex-direction: row; justify-content: space-between; text-align: left; }
+    }
+
+    .footer-logo {
+      font-size: .95rem;
+      font-weight: 900;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .footer-logo b { color: var(--amber); }
+
+    .footer-copy { font-size: .75rem; color: rgba(255,255,255,.25); }
+
+    .footer-links {
+      display: flex; gap: 20px; list-style: none;
+    }
+    .footer-links a {
+      font-size: .78rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.35);
+      transition: color .2s;
+    }
+    .footer-links a:hover { color: var(--amber); }
+
+    /* ─────────────────────────────────────────
+       SCROLL REVEAL
+    ───────────────────────────────────────── */
+    .rv {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s var(--ease), transform .65s var(--ease);
+    }
+    .rv.in { opacity: 1; transform: none; }
+    .rv.d1 { transition-delay: .08s; }
+    .rv.d2 { transition-delay: .16s; }
+    .rv.d3 { transition-delay: .24s; }
+    .rv.d4 { transition-delay: .32s; }
+    .rv.d5 { transition-delay: .4s;  }
+
+    /* ─────────────────────────────────────────
+       TOAST
+    ───────────────────────────────────────── */
+    #toast {
+      position: fixed;
+      bottom: 24px; left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--navy);
+      color: var(--white);
+      padding: 13px 22px;
+      border-radius: 6px;
+      font-size: .85rem;
+      font-weight: 600;
+      box-shadow: 0 8px 28px rgba(0,0,0,.3);
+      z-index: 999;
+      border: 1px solid rgba(232,160,32,.3);
+      display: flex; align-items: center; gap: 8px;
+      opacity: 0;
+      transition: transform .35s var(--ease), opacity .35s var(--ease);
+      white-space: nowrap;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+
+    /* ─────────────────────────────────────────
+       REDUCED MOTION
+    ───────────────────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <div class="nav-logo">КАФЕЛЬ<b>PRO</b></div>
+  <ul class="nav-menu">
+    <li><a href="#works">Услуги</a></li>
+    <li><a href="#price">Цены</a></li>
+    <li><a href="#trust">Гарантия</a></li>
+    <li><a href="#form">Заявка</a></li>
+  </ul>
+  <a href="#form" class="btn btn-amber nav-cta" style="padding:10px 20px;font-size:.82rem;">Рассчитать стоимость</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="tile-grid" id="tileGrid" aria-hidden="true"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-inner">
+    <!-- LEFT: заголовок, текст, кнопки, метрики -->
+    <div class="hero-content">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span class="label" style="color:var(--amber)">Принимаем заявки · Выезд за 24 ч</span>
+      </div>
+
+      <h1>Плитка без<br><span>косяков.</span><br>Навсегда.</h1>
+
+      <p class="hero-sub">
+        Укладываем кафель в ванных, на кухнях и полах. Точная геометрия,
+        нулевые щели, гарантия 3 года. Работаем по Москве и области.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#form" class="btn btn-amber btn-lg">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M2 9h14M9 2l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Рассчитать стоимость
+        </a>
+        <a href="#works" class="btn btn-ghost btn-lg">Виды работ</a>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric">
+          <span class="metric-val">8<b>+</b></span>
+          <span class="metric-lbl">лет опыта</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">340<b>+</b></span>
+          <span class="metric-lbl">объектов сдано</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val">3<b>г</b></span>
+          <span class="metric-lbl">гарантия</span>
+        </div>
+        <div class="metric">
+          <span class="metric-val"><b>от</b>850</span>
+          <span class="metric-lbl">₽/м² укладка</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: список преимуществ -->
+    <div class="hero-right">
+      <p class="hero-feat-label">Почему выбирают нас</p>
+
+      <div class="hero-feat">
+        <div class="hero-feat-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          </svg>
+        </div>
+        <div class="hero-feat-body">
+          <div class="hero-feat-title">Гарантия 3 года</div>
+          <div class="hero-feat-desc">Письменный договор на каждый объект. Устраним любой дефект бесплатно.</div>
+        </div>
+        <span class="hero-feat-badge">3 года</span>
+      </div>
+
+      <div class="hero-feat">
+        <div class="hero-feat-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="hero-feat-body">
+          <div class="hero-feat-title">Выезд за 24 часа</div>
+          <div class="hero-feat-desc">Принимаем заявки ежедневно. Замер и смета — в день обращения.</div>
+        </div>
+        <span class="hero-feat-badge">24 ч</span>
+      </div>
+
+      <div class="hero-feat">
+        <div class="hero-feat-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+          </svg>
+        </div>
+        <div class="hero-feat-body">
+          <div class="hero-feat-title">Нулевые щели и косяки</div>
+          <div class="hero-feat-desc">Работаем по лазерному уровню. Допуск отклонения — до 1 мм на 2 м.</div>
+        </div>
+      </div>
+
+      <div class="hero-feat">
+        <div class="hero-feat-ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <div class="hero-feat-body">
+          <div class="hero-feat-title">Сам мастер — без бригады</div>
+          <div class="hero-feat-desc">Один специалист с 8-летним опытом. Без субподрядчиков и перекладывания ответственности.</div>
+        </div>
+      </div>
+
+      <a href="#form" class="hero-promo">
+        <div class="hero-promo-text">Скидка <b>5%</b> при заявке<br>через сайт сегодня</div>
+        <div class="hero-promo-arrow">&rsaquo;&rsaquo;</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec works-sec" id="works">
+  <div class="sec-hd rv">
+    <span class="label">Виды работ</span>
+    <h2>Что мы делаем</h2>
+    <p class="lead">От замера до финального шва — без субподрядчиков, сам мастер на объекте.</p>
+  </div>
+
+  <div class="works-grid">
+    <div class="work-card rv d1">
+      <div class="work-icon">
+        <!-- ванна -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 12h20v3a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-3z"/>
+          <path d="M5 12V5a2 2 0 0 1 2-2h0a2 2 0 0 1 2 2v1" stroke="var(--amber)"/>
+          <path d="M5 19v2M19 19v2"/>
+        </svg>
+      </div>
+      <h3>Ванная комната</h3>
+      <p>Полный цикл: гидроизоляция, выравнивание, укладка плитки на стены и пол. 
+         Работаем с любыми форматами — от мозаики до крупных плит 1200×600.</p>
+      <div class="work-tags">
+        <span class="work-tag">Гидроизоляция</span>
+        <span class="work-tag">Мозаика</span>
+        <span class="work-tag">Ниши / полки</span>
+      </div>
+    </div>
+
+    <div class="work-card rv d2">
+      <div class="work-icon">
+        <!-- кухня / фартук: нож и вилка -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/>
+          <line x1="7" y1="2" x2="7" y2="11"/>
+          <path d="M7 11v11" stroke="var(--amber)"/>
+          <path d="M17 2a5 5 0 0 1 0 10v10" stroke="var(--amber)"/>
+        </svg>
+      </div>
+      <h3>Кухонный фартук</h3>
+      <p>Монтаж плитки, кабанчика или керамогранита между столешницей и шкафчиками. 
+         Точная подрезка под розетки и вытяжку без зазоров.</p>
+      <div class="work-tags">
+        <span class="work-tag">Кабанчик</span>
+        <span class="work-tag">Керамогранит</span>
+        <span class="work-tag">Рисунок</span>
+      </div>
+    </div>
+
+    <div class="work-card rv d3">
+      <div class="work-icon">
+        <!-- пол: слои / стяжка -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 22 8.5 12 15 2 8.5"/>
+          <polyline points="2 14.5 12 21 22 14.5" stroke="var(--amber)"/>
+          <polyline points="2 11.5 12 18 22 11.5"/>
+        </svg>
+      </div>
+      <h3>Полы — прихожая, зал, кухня</h3>
+      <p>Укладка по маякам, диагональ, паркетная раскладка. Демонтаж старой стяжки 
+         и выравнивание включены по запросу.</p>
+      <div class="work-tags">
+        <span class="work-tag">Диагональ</span>
+        <span class="work-tag">Паркетная</span>
+        <span class="work-tag">Выравнивание</span>
+      </div>
+    </div>
+
+    <div class="work-card wide rv d4">
+      <div class="work-icon">
+        <!-- крупный формат: развернуть / большая плита -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9"/>
+          <polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10" stroke="var(--amber)"/>
+          <line x1="3" y1="21" x2="10" y2="14" stroke="var(--amber)"/>
+        </svg>
+      </div>
+      <h3>Укладка крупного формата и сложный дизайн</h3>
+      <p>Ректифицированные плиты 600×1200, бесшовная укладка, сложные паттерны и 
+         комбинации материалов. Работаем с авторскими дизайн-проектами — 
+         воплощаем то, что другие не берутся делать.</p>
+      <div class="work-tags">
+        <span class="work-tag">600×1200</span>
+        <span class="work-tag">Бесшовная</span>
+        <span class="work-tag">Дизайн-проект</span>
+        <span class="work-tag">Мрамор / камень</span>
+      </div>
+    </div>
+
+    <div class="work-card rv d3">
+      <div class="work-icon">
+        <!-- душевая лейка -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 3a5 5 0 0 0-5 5" stroke="var(--amber)"/>
+          <path d="M18 3h-6a5 5 0 0 0-5 5v2h16V8a5 5 0 0 0-5-5z" fill="var(--amber)" fill-opacity="0.12" stroke="var(--amber)"/>
+          <line x1="7" y1="15" x2="7" y2="15" stroke-width="3" stroke-linecap="round"/>
+          <line x1="12" y1="15" x2="12" y2="15" stroke-width="3" stroke-linecap="round"/>
+          <line x1="17" y1="15" x2="17" y2="15" stroke-width="3" stroke-linecap="round"/>
+          <line x1="7" y1="19" x2="7" y2="19" stroke-width="3" stroke-linecap="round"/>
+          <line x1="12" y1="19" x2="12" y2="19" stroke-width="3" stroke-linecap="round"/>
+          <line x1="17" y1="19" x2="17" y2="19" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h3>Душевые зоны и мокрые зоны</h3>
+      <p>Поддоны из плитки под ключ, водоотводы, антискольжение. 
+         Полная гидроизоляция с проверкой.</p>
+      <div class="work-tags">
+        <span class="work-tag">Без поддона</span>
+        <span class="work-tag">Антискольжение</span>
+        <span class="work-tag">Гидроизоляция</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec price-sec" id="price">
+  <div class="sec-hd rv">
+    <span class="label">Стоимость</span>
+    <h2 style="color:var(--white)">Цены за м²</h2>
+    <p style="color:rgba(255,255,255,.45)">Финальная сумма после замера. Скрытых доплат нет — всё в договоре.</p>
+  </div>
+
+  <div class="price-grid">
+    <div class="price-tile rv d1">
+      <span class="price-tile-type">Работа</span>
+      <span class="price-tile-name">Стены<br>кафель до 30×30</span>
+      <span class="price-tile-num">от 850 ₽</span>
+      <span class="price-tile-unit">за 1 м²</span>
+      <ul class="price-tile-features">
+        <li>Клей и фуга от мастера</li>
+        <li>Подрезка включена</li>
+        <li>Розетки / трубы — без доп.</li>
+      </ul>
+    </div>
+
+    <div class="price-tile highlight rv d2">
+      <span class="price-tile-type">Популярное</span>
+      <span class="price-tile-name">Ванная<br>под ключ</span>
+      <span class="price-tile-num">от 1 400 ₽</span>
+      <span class="price-tile-unit">за 1 м² (стены + пол)</span>
+      <ul class="price-tile-features">
+        <li>Гидроизоляция в цене</li>
+        <li>Демонтаж старой плитки</li>
+        <li>Затирка и герметизация</li>
+      </ul>
+    </div>
+
+    <div class="price-tile rv d3">
+      <span class="price-tile-type">Работа</span>
+      <span class="price-tile-name">Полы<br>керамогранит</span>
+      <span class="price-tile-num">от 950 ₽</span>
+      <span class="price-tile-unit">за 1 м²</span>
+      <ul class="price-tile-features">
+        <li>Укладка на маяки</li>
+        <li>Диагональ +200 ₽/м²</li>
+        <li>Пороги в комплекте</li>
+      </ul>
+    </div>
+
+    <div class="price-tile rv d4">
+      <span class="price-tile-type">Работа</span>
+      <span class="price-tile-name">Крупный формат<br>600×1200 и более</span>
+      <span class="price-tile-num">от 1 800 ₽</span>
+      <span class="price-tile-unit">за 1 м²</span>
+      <ul class="price-tile-features">
+        <li>Нивелирующие зажимы</li>
+        <li>Бесшовная укладка</li>
+        <li>Плиты до 30 кг — без доп.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="price-note rv">
+    <p>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A5 5 0 0 0 8 8"/>
+        <path d="M9 18h6M10 22h4"/>
+      </svg>
+      <b>Выезд на замер — бесплатно.</b> Точный расчёт получите в день обращения. Работаем с материалом заказчика.
+    </p>
+    <a href="#form" class="btn btn-amber" style="flex-shrink:0;">Получить смету</a>
+  </div>
+</section>
+
+<section class="sec trust-sec" id="trust">
+  <div class="trust-layout">
+    <div class="trust-visual rv">
+      <div class="guarantee-card">
+        <div>
+          <div class="guarantee-shield">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(26,29,35,.15)" stroke="currentColor"/>
+              <polyline points="9 12 11 14 15 10" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <p class="guarantee-title">Гарантия<br>на работу</p>
+          <p class="guarantee-sub">Если плитка отвалится или швы потрескаются — устраним за наш счёт. Без споров и доплат.</p>
+        </div>
+        <div class="guarantee-years">
+          <span class="guarantee-years-num">3</span>
+          <span class="guarantee-years-label">года<br>гарантии</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rv d2">
+      <div class="sec-hd" style="margin-bottom:36px;">
+        <span class="label">Почему нам доверяют</span>
+        <h2>Честно, точно,<br>в срок</h2>
+      </div>
+
+      <div class="trust-list">
+        <div class="trust-item">
+          <div class="trust-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <circle cx="16" cy="16" r="3" fill="var(--amber)" fill-opacity="0.3" stroke="var(--amber)" stroke-width="1.5" />
+              <line x1="8" y1="13" x2="12" y2="13" />
+              <line x1="8" y1="17" x2="11" y2="17" />
+            </svg>
+          </div>
+          <div class="trust-item-body">
+            <h3>Договор до начала работ</h3>
+            <p>Фиксируем сроки, стоимость и объём. Цена не меняется после подписания — никакого «доплати потом».</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" />
+              <path d="M9 3v18M15 3v18M3 9h18M3 15h18" stroke="var(--amber)" opacity="0.25" stroke-width="1" />
+              <path d="M3 12h18" stroke="var(--amber)" stroke-dasharray="3 3" />
+              <circle cx="12" cy="12" r="2" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="trust-item-body">
+            <h3>Замер и смета бесплатно</h3>
+            <p>Приедем, померяем, посчитаем расход плитки и клея. Смету получите в день звонка.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 10h3V3H3v7h3" />
+              <path d="M6 10v3h2v-3h2v3h2v-3h2v3h4v-3" stroke="var(--amber)" />
+              <rect x="9" y="5" width="6" height="2" fill="var(--amber)" fill-opacity="0.3" stroke="var(--amber)" />
+            </svg>
+          </div>
+          <div class="trust-item-body">
+            <h3>Сам мастер — не бригада</h3>
+            <p>На объект приезжаю лично, без субподрядчиков. Отвечаю за каждый шов.</p>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 20h18M6 16l3-11h6l3 11" />
+              <path d="M9 16v4M12 16v4M15 16v4" stroke="var(--amber)" />
+              <path d="M19 4l1 2 2 1-2 1-1 2-1-2-2-1 2-1z" fill="var(--amber)" stroke="none" />
+              <path d="M4 7l.5 1 .9.5-.9.4-.5 1-.4-1-.9-.5.9-.4z" fill="var(--amber)" stroke="none" />
+            </svg>
+          </div>
+          <div class="trust-item-body">
+            <h3>Уборка по завершении</h3>
+            <p>Убираю строительный мусор, протираю плитку от клея и затирки. Сдаю объект «под тапки».</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec form-sec" id="form">
+  <div class="form-layout">
+    <div class="form-left rv">
+      <span class="label">Рассчитать стоимость</span>
+      <h2>Получите смету<br>за 30 минут</h2>
+      <p class="lead">Оставьте заявку — перезвоню в течение часа, отвечу на вопросы и пришлю расчёт на WhatsApp.</p>
+
+      <div class="calc-preview rv d2">
+        <div class="calc-row">
+          <span>Ванная 4 м² стены</span>
+          <b>4 × 850 = 3 400 ₽</b>
+        </div>
+        <div class="calc-row">
+          <span>Пол 3 м² керамогранит</span>
+          <b>3 × 950 = 2 850 ₽</b>
+        </div>
+        <div class="calc-row">
+          <span>Демонтаж старой плитки</span>
+          <b>~ 1 200 ₽</b>
+        </div>
+        <div class="calc-row calc-row-total">
+          <span>Итого (пример)</span>
+          <b>~ 7 450 ₽</b>
+        </div>
+      </div>
+    </div>
+
+    <div class="req-form rv d2">
+      <p class="req-form-title">Заявка на замер</p>
+
+      <div class="fgroup">
+        <label>Ваше имя</label>
+        <input type="text" id="f-name" placeholder="Иван Петров" />
+      </div>
+
+      <div class="fgroup">
+        <label>Телефон</label>
+        <input type="tel" id="f-phone" placeholder="+7 (999) 000-00-00" />
+      </div>
+
+      <div class="frow">
+        <div class="fgroup">
+          <label>Тип помещения</label>
+          <select id="f-room">
+            <option value="" disabled selected>Выбрать</option>
+            <option>Ванная комната</option>
+            <option>Кухня / фартук</option>
+            <option>Прихожая / пол</option>
+            <option>Совмещённый санузел</option>
+            <option>Несколько помещений</option>
+          </select>
+        </div>
+        <div class="fgroup">
+          <label>Площадь, м²</label>
+          <input type="number" id="f-area" placeholder="н-р, 8" min="1" max="500" />
+        </div>
+      </div>
+
+      <div class="fgroup">
+        <label>Комментарий (необязательно)</label>
+        <textarea id="f-comment" placeholder="Например: старая плитка нужна под демонтаж, плитка уже куплена…"></textarea>
+      </div>
+
+      <div class="fsubmit">
+        <button class="btn btn-amber btn-lg btn-full" onclick="submitForm()">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M2 9h14M9 2l7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          Отправить заявку
+        </button>
+      </div>
+
+      <p class="form-promo">🎁 <b>Скидка 5%</b> при заявке через сайт — сообщим при звонке</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-logo">КАФЕЛЬ<b>PRO</b></div>
+    <p class="footer-copy">© 2025 КАФЕЛьPRO · Москва и МО · +7 (999) 000-00-00</p>
+    <ul class="footer-links">
+      <li><a href="#works">Услуги</a></li>
+      <li><a href="#price">Цены</a></li>
+      <li><a href="#form">Заявка</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div id="toast">
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+    <path d="M3 8l3.5 3.5L13 4" stroke="#22C55E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  Заявка отправлена — перезвоним в течение часа!
+</div>
+
+<script>
+/* ─────────────────────────────────────────
+   TILE GRID ANIMATION
+───────────────────────────────────────── */
+(function buildTileGrid() {
+  const grid = document.getElementById('tileGrid');
+  if (!grid) return;
+
+  const cols = Math.ceil(window.innerWidth  / 64) + 1;
+  const rows = Math.ceil(window.innerHeight / 64) + 2;
+  const total = cols * rows;
+
+  for (let i = 0; i < total; i++) {
+    const c = document.createElement('div');
+    c.className = 'tile-cell';
+    grid.appendChild(c);
+  }
+
+  const cells = grid.querySelectorAll('.tile-cell');
+  const count  = cells.length;
+
+  function randomLit() {
+    cells.forEach(c => c.className = 'tile-cell');
+    const n = Math.floor(count * .04);
+    const n2 = Math.floor(count * .06);
+    for (let i = 0; i < n; i++) {
+      cells[Math.floor(Math.random() * count)].classList.add('lit');
+    }
+    for (let i = 0; i < n2; i++) {
+      cells[Math.floor(Math.random() * count)].classList.add('lit2');
+    }
+  }
+
+  randomLit();
+  setInterval(randomLit, 1800);
+})();
+
+/* ─────────────────────────────────────────
+   GUARANTEE TILES
+───────────────────────────────────────── */
+(function buildGTiles() {
+  const c = document.getElementById('gtiles');
+  if (!c) return;
+  const total = 30;
+  const accents = [2, 7, 11, 18, 24];
+  for (let i = 0; i < total; i++) {
+    const t = document.createElement('div');
+    t.className = 'gtile' + (accents.includes(i) ? ' a' : '');
+    c.appendChild(t);
+  }
+})();
+
+/* ─────────────────────────────────────────
+   NAV SCROLL
+───────────────────────────────────────── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('stuck', window.scrollY > 50);
+}, { passive: true });
+
+/* ─────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────── */
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -36px 0px' });
+
+document.querySelectorAll('.rv').forEach(el => revObs.observe(el));
+
+/* ─────────────────────────────────────────
+   PHONE MASK
+───────────────────────────────────────── */
+document.getElementById('f-phone').addEventListener('input', function() {
+  let v = this.value.replace(/\D/g, '');
+  if (v.startsWith('7') || v.startsWith('8')) v = v.slice(1);
+  let out = '';
+  if (v.length > 0) out  = '+7 (' + v.slice(0, 3);
+  if (v.length >= 4) out += ') ' + v.slice(3, 6);
+  if (v.length >= 7) out += '-' + v.slice(6, 8);
+  if (v.length >= 9) out += '-' + v.slice(8, 10);
+  this.value = out;
+});
+
+/* ─────────────────────────────────────────
+   FORM SUBMIT
+───────────────────────────────────────── */
+function submitForm() {
+  const name  = document.getElementById('f-name').value.trim();
+  const phone = document.getElementById('f-phone').value.trim();
+  const room  = document.getElementById('f-room').value;
+
+  if (!name || !phone || !room) {
+    const form = document.querySelector('.req-form');
+    if (!document.getElementById('shake-kf')) {
+      const s = document.createElement('style');
+      s.id = 'shake-kf';
+      s.textContent = '@keyframes shakeForm{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}';
+      document.head.appendChild(s);
+    }
+    form.style.animation = 'none';
+    form.offsetHeight;
+    form.style.animation = 'shakeForm .45s var(--ease)';
+    return;
+  }
+
+  ['f-name','f-phone','f-room','f-area','f-comment'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.tagName === 'SELECT' ? (el.selectedIndex = 0) : (el.value = ''); }
+  });
+
+  showToast();
+}
+
+function showToast() {
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4500);
+}
+</script>
+</body>
+</html>
